@@ -4,7 +4,7 @@
 version = 1
 ai_rulez_version = '5.16.0'
 scope = 'all'
-tree = 'sha256:aca6a3b30c0b5e76b26c63abcdec98acfe0cc511bdd80ba0f3cf6ac8c0dc190f'
+tree = 'sha256:75680cea48d5299e4bf89c1b15493e06db478f8d73b64e2f96df324497a7b01a'
 
 [[served]]
 name = 'adr-authoring'
@@ -154,7 +154,7 @@ digest = 'sha256:d0d72791ebfa675d5f1529b0a7d434fd48dfc1b7990c4d5ea7d19c57f109f48
 name = 'release-workflow'
 source = 'include:public-core/skills/release-workflow/SKILL.md'
 commit = ''
-digest = 'sha256:77e51f07485d07150bc25c4a9541d27f7945a26fdb55db6cf947b68e52b33b6b'
+digest = 'sha256:172cce362a43304061b89d2d2f479d831cb2569872d0aeebd04c8f0c3faf3ef6'
 
 [[served]]
 name = 'scoop-distribution'
@@ -214,7 +214,7 @@ digest = 'sha256:3f46c86a0a78279769cdb8a90e9f7dd1c9f725e0f2441dc808d98d8065a3314
 kind = 'local-include'
 id = 'public-core'
 path = 'modules/core'
-digest = 'sha256:8f3724f6f0ed52b458056352aa85f5f31bf87daeecf376b4bd718fa388123025'
+digest = 'sha256:1de07c280409961297cb400fc412efdb2edca7d4ad3ba0f4327f73025dc7cf59'
 
 [[item]]
 kind = 'local-include'

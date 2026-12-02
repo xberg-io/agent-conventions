@@ -1,7 +1,7 @@
 ---
 name: release-workflow
 description: "Cut a release: version task, CHANGELOG, clean-tree gate, commit, Swift bundle prepare, publish the GitHub release, check the publish trigger, install the released build. Use when cutting or publishing a version."
-# Content-Hash: blake3:c288d431cae236f4140739b696e847a8dae81edc2c3e9e13a5e096898cd50e72
+# Content-Hash: blake3:48037ef14aea99b8e633f8b96d8399d31b38e98fdd7044470f4d0d9fd84ff99d
 ---
 
 # Release Workflow (shared)
@@ -91,8 +91,8 @@ never `git add -A`: another agent's work in the tree would ship in the release c
 
 ## 5. Tag through the Swift prepare workflow (repos that ship the Swift binding)
 
-A repo with `.github/workflows/prepare-swift-release.yaml` must not be tagged by
-hand. SwiftPM resolves `from:`/`exact:` to the core `vX.Y.Z` tag, so that tag's
+A repo whose `gh workflow list` names a Prepare Swift release workflow must not be
+tagged by hand. SwiftPM resolves `from:`/`exact:` to the core `vX.Y.Z` tag, so that tag's
 `Package.swift` has to pin the checksum of the artifact bundle the release
 actually serves. The version bump only rewrites the bundle URL and leaves the
 previous checksum in place, so the bump commit is never the tag target.
