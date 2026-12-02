@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: Release Workflow
-description: "Cut a release: version task, CHANGELOG, clean-tree gate, push then tag, gh release create, check the publish trigger, install the released build. Use when cutting or publishing a version."
+description: "Cut a release: version task, CHANGELOG, clean-tree gate, commit, Swift bundle prepare, publish the GitHub release, check the publish trigger, install the released build. Use when cutting or publishing a version."
 x-ai-rulez:
   kind: skill
   id: release-workflow
@@ -77,7 +77,7 @@ behind. This is not hypothetical: it produced a real drift (`[plugin].version` v
 a gate that can only fire after the tag is cut turns every drift into a full
 re-run of the publish flow.
 
-## 4. Commit, tag, and publish the GitHub release
+## 4. Commit and push the version bump
 
 Push the default branch before creating the tag, not after — tagging first and
 pushing second risks the tag pointing at a commit the default branch never
@@ -89,17 +89,43 @@ default=$(git symbolic-ref --short refs/remotes/origin/HEAD | sed 's|^origin/||'
 git add CHANGELOG.md <each manifest and lock file the version task changed>
 git commit -m "chore(release): X.Y.Z"
 git push origin "HEAD:$default"
-git tag -a vX.Y.Z -m "vX.Y.Z"
-git push origin vX.Y.Z
-gh release create vX.Y.Z --title "vX.Y.Z" --generate-notes
 ```
-
-Add `--prerelease` for RC/beta tags. Prefer `--notes-file` built from the new
-CHANGELOG section when the entry is rich. A bare `git tag` is not a release —
-always run `gh release create`.
 
 Stage the paths the version task reported (`git status --porcelain` lists them),
 never `git add -A`: another agent's work in the tree would ship in the release commit.
+
+## 5. Tag through the Swift prepare workflow (repos that ship the Swift binding)
+
+A repo with `.github/workflows/prepare-swift-release.yaml` must not be tagged by
+hand. SwiftPM resolves `from:`/`exact:` to the core `vX.Y.Z` tag, so that tag's
+`Package.swift` has to pin the checksum of the artifact bundle the release
+actually serves. The version bump only rewrites the bundle URL and leaves the
+previous checksum in place, so the bump commit is never the tag target.
+
+Dispatch Prepare Swift release on the default branch instead:
+
+```bash
+gh workflow run prepare-swift-release.yaml --ref "$default"
+```
+
+It builds the bundle once on macOS, runs `alef sync-versions --regen` to pin its
+checksum, verifies the pin, and pushes the pin commit and an annotated tag in one
+non-forced `git push --atomic`. The tag then points at
+`chore(release): pin the Swift artifact bundle checksum for X.Y.Z`, and the run
+attaches the exact ZIP and receipt to a draft release. Publishing creates
+`release/swift/<version>` at the tagged commit later. A `dry-run` dispatch stops
+after the build and prints the ref plan.
+
+The action never moves, deletes or force-pushes a ref, and its `resolve` step
+fails when the tag exists. A tag created by hand therefore cannot be repaired by
+rerunning the workflow: delete the tag and the empty draft release, then dispatch
+it again. Without the attached seed, the publish workflow stops in `Prepare` at
+`no assets to download`, every publish job is skipped and release finalize
+moves the release back to draft — a release that shipped nothing. Recover a failed prepare
+run with **Re-run failed jobs**: it reuses the built bytes, while a fresh run
+fails once the tag exists.
+
+## 6. Publish the GitHub release
 
 **Do not assume what triggers your repo's publish workflow — check it.** Repos
 are not uniform: some publish on the GitHub release (`on: release:
@@ -109,7 +135,23 @@ automatic trigger at all, and at least one fires on a tag push
 block before relying on any one of these — assuming the wrong mechanism is how
 a tagged, pushed release silently never reaches its registry.
 
-## 5. Install the released build locally
+In a repo without the Swift prepare workflow, create and push the tag now:
+
+```bash
+git tag -a vX.Y.Z -m "vX.Y.Z"
+git push origin vX.Y.Z
+gh release create vX.Y.Z --title "vX.Y.Z" --generate-notes
+```
+
+Add `--prerelease` for RC/beta tags. Prefer `--notes-file` built from the new
+CHANGELOG section when the entry is rich. A bare `git tag` is not a release —
+always run `gh release create`.
+
+In a repo with it, the prepare run has already pushed the tag and opened the
+draft; publish that draft (`gh release edit vX.Y.Z --draft=false`, or the GitHub
+UI) so the release event starts the publish workflow.
+
+## 7. Install the released build locally
 
 For a repo that ships a Rust CLI:
 
@@ -120,7 +162,7 @@ cargo install --path .            # CLI crate at a subpath: cargo install --path
 Installs the released binary from the workspace so it shadows any crates.io copy
 on `$PATH`. Confirm `which <binary>` and `<binary> --version` reflect X.Y.Z.
 
-## 6. Clean up build artifacts
+## 8. Clean up build artifacts
 
 ```bash
 mise run clean    # runs cargo clean (removes target/) plus repo-specific cleanup
@@ -135,4 +177,5 @@ Where no `clean` task exists, run the toolchain's own clean (`cargo clean`).
 - `git add -A` in the release commit.
 - Releasing a dirty or lint/test-failing tree.
 - Tagging without `gh release create`.
+- Tagging a Swift artifact-bundle repo by hand instead of dispatching Prepare Swift release.
 - AI attribution in commit/tag/release text.

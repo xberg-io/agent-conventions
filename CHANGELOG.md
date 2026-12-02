@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Changed
+
+- The `release-workflow` skill makes the Swift artifact bundle step mandatory in every repo that ships the Swift
+  binding. The release tag is created by dispatching **Prepare Swift release** on the default branch, never by hand,
+  because the tagged `Package.swift` must pin the checksum of the bundle that release serves. A hand-made tag keeps
+  the previous checksum and stops publish at `no assets to download`, skipping every registry.
+
 ## [1.11.1] - 2026-11-27
 
 ### Changed
