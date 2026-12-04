@@ -33,14 +33,15 @@ and Windows x86_64 are unaffected. ADR 0009 stays in force for `macos-26`.
 
 * Good, because ONNX Runtime can follow current releases on every platform.
 * Good, because no job waits on a `macos-26-intel` runner.
-* Bad, because Intel Mac users must run an arm64 build under Rosetta where possible, or build from source without ONNX
-  Runtime support.
+* Bad, because Intel Mac users must build from source where a project supports it, or use Linux or a container.
 
 ### Confirmation
 
 The `xberg-io/actions` `setup-onnx-runtime` action rejects Intel macOS hosts, covered by its bats suite
-(`setup-onnx-runtime/tests/scripts.bats`). `xberg-io/homebrew-tap` formulae declare `depends_on arch: :arm64` under
-`on_macos`, and `xberg-enterprise` provisioning scripts exit with an explicit error on Intel macOS.
+(`setup-onnx-runtime/tests/scripts.bats`). The prebuilt-binary `xberg-io/homebrew-tap` formulae (html-to-markdown,
+libhtml-to-markdown, libts-pack, ts-pack and xberg) declare `depends_on arch: :arm64` under `on_macos`. The source-build
+formulae (alef, crawlberg, liter-llm) are rendered by their producer repos and ship no Intel bottle. `xberg-enterprise`
+provisioning scripts exit with an explicit error on Intel macOS.
 
 ## Pros and Cons of the Options
 
