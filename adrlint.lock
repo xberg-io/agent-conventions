@@ -105,3 +105,8 @@ blake3 = "a055f5b256df92f38a4e230a612b9961e5cee0a848148c8e11a9b8bbe99fb8e6"
 number = 24
 status = "accepted"
 blake3 = "7ca32913244d6ef563b078e7c14a33ff5f5b60b1c1e2cb011f0ed336ca2c8879"
+
+[adrs."adrs/0025-drop-intel-macos-x86-64-apple-darwin-support-org-wide.md"]
+number = 25
+status = "accepted"
+blake3 = "4b19d30bd16b10ebf8d8631d734a3d0a27c538fbc265ed4ea34bd3d5f1ba2a1a"
