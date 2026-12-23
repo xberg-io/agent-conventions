@@ -2,9 +2,9 @@
 # Refresh it with `ai-rulez lock`; `ai-rulez generate --locked` fails when it is stale.
 
 version = 1
-ai_rulez_version = '5.16.0'
+ai_rulez_version = '5.20.0'
 scope = 'all'
-tree = 'sha256:75680cea48d5299e4bf89c1b15493e06db478f8d73b64e2f96df324497a7b01a'
+tree = 'sha256:9257454d659fc37948a7e00c1ee88e7bc931f72780e7146e2171632b0e55d573'
 
 [[served]]
 name = 'adr-authoring'
@@ -226,7 +226,7 @@ digest = 'sha256:25786e0ec9d18ef6dcd5f1a66f1eaaa53894e7fc03964a72e1c59e0a93db098
 kind = 'local-include'
 id = 'public-languages'
 path = 'modules/languages'
-digest = 'sha256:c295ca13c601497a66885db7af4b0269b96e75b7eee778eae0fee2e20c065b3e'
+digest = 'sha256:a514fcc947353ccdb1cc089d356a1493c0f3e4bd869b8eac5b25d0b3e432aed4'
 
 [[item]]
 kind = 'skill'
