@@ -19,6 +19,8 @@ x-ai-rulez:
 - Unit tests in `#[cfg(test)]`, integration tests in `tests/`; benchmarks with criterion.
 - Run tests with `mise run rust:test` (cargo-nextest, then `cargo test --doc`; the `rust-test` task set of `xberg-io/toolchains`). Scripts and CI that select their own tests call `cargo nextest run` and keep a `cargo test --doc` step.
 - nextest runs each test in its own process: `#[serial]` and `RUST_TEST_THREADS` keep nothing apart. Tests sharing a database, port, browser or file go in a test group in `.config/nextest.toml`. No blanket retries: a retry is a per-test override naming its issue.
+- The workspace root sets `[profile.dev] debug = "line-tables-only"` and `[profile.dev.package."*"] debug = false` (ADR-0026). Debug with `CARGO_PROFILE_DEV_DEBUG=full` rather than committing more.
+- xberg-enterprise keeps its own sharded integration runner, at the baseline's nextest version.
 - Never set `build.incremental` in `.cargo/config.toml`: it forces incremental release builds, and overrides a developer's `incremental = false` for sccache.
 - `cargo deny` (`deny.toml`) gates dependencies; commit `Cargo.lock`.
 - Gate each item by exactly the features its callers use. When you change a feature gate, build and lint the feature sets that gate affects, with warnings as errors.
