@@ -6,11 +6,19 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-24
+
 ### Changed
 
 - The `rust` rule runs tests with cargo-nextest and `cargo test --doc` through the `rust-test` task set, says what
   process-per-test changes, sets line-table debug information for dev and test builds (none for dependencies) and
   forbids `build.incremental` (ADR-0026).
+
+## [1.12.0] - 2026-12-04
+
+### Changed
+
+- macOS is Apple Silicon only org-wide: ONNX Runtime has no x86_64 macOS build past 1.23.2 (ADR-0025).
 
 ## [1.11.2] - 2026-12-02
 
