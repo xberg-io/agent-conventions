@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Changed
+
+- The `rust` rule runs tests with cargo-nextest and `cargo test --doc` through the `rust-test` task set, says what
+  process-per-test changes, sets line-table debug information for dev and test builds (none for dependencies) and
+  forbids `build.incremental` (ADR-0026).
+
 ## [1.11.2] - 2026-12-02
 
 ### Changed
