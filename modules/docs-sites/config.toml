@@ -4,7 +4,6 @@ description = "Shared docs-site and README brand module for xberg-io AI governan
 gitignore = true
 presets = ["claude", "codex", "opencode"]
 
-
 [mcp]
 self_server = false
 

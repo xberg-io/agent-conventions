@@ -1,4 +1,3 @@
-
 respect-gitignore = true
 exclude = ["node_modules", "target", "dist", "vendor", ".ai-rulez"]
 

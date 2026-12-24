@@ -4,7 +4,6 @@ description = "Shared languages module for xberg-io AI governance"
 gitignore = true
 presets = ["claude", "codex", "opencode"]
 
-
 [mcp]
 self_server = false
 
