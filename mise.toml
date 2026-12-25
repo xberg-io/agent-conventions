@@ -7,8 +7,8 @@ lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"]
 node = "26.15.1"
 python = "3.15.3"
 uv = "0.14.0"
-"github:Goldziher/poly" = "0.39.0"
-"github:Goldziher/adrlint" = "0.5.4"
+"github:Goldziher/poly" = "0.40.0"
+"github:Goldziher/adrlint" = "0.5.5"
 
 # Subrepository tasks; the polyrepo root's tasks are inherited but refuse to run here. ~keep
 [tasks.setup]

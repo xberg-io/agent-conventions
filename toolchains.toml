@@ -1,2 +1,2 @@
-baseline = "v1.28.0"
+baseline = "v1.29.0"
 task_sets = ["governance", "governance-check"]
