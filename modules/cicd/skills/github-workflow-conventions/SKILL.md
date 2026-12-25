@@ -65,9 +65,8 @@ A release may call a deployment workflow after its publication and verification 
   github-actions (org ADR-0019).
 
 <!-- ~keep org ADR-0015 runs ai-rulez at latest on purpose. -->
-<!-- ai-rulez-lint-ignore: AR021 ~keep -->
 
-- Tasks run `npx -y ai-rulez@latest`: ai-rulez is never pinned (org ADR-0015). Workflows use
+- Tasks run `npx -y ai-rulez@latest`: ai-rulez is never pinned (org ADR-0015). Workflows use <!-- ai-rulez-lint-ignore: AR021 ~keep -->
   `xberg-io/actions/setup-ai-rulez@v1`, which installs latest whatever `ai-rulez-version` says. The
   ai-rulez hook source in `poly.toml` uses the floating `revision = "v5"`; its hooks run on poly's
   `npm` channel, npx at the npm `latest` tag (org ADR-0017).

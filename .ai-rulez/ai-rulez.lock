@@ -4,7 +4,7 @@
 version = 1
 ai_rulez_version = '5.20.0'
 scope = 'all'
-tree = 'sha256:3d61c0cf9aa7ac7539ecf4bad4d134976a6016fa59e9b1a7878ea8f605016fee'
+tree = 'sha256:df6dd92159b8b15e8d53aa4f35e3b3c963d2ee327b556658f6cbda7324ca6029'
 
 [[served]]
 name = 'adr-authoring'
@@ -100,7 +100,7 @@ digest = 'sha256:1846207fdcfc0b4de03a309fcb11702d6ec056f1af2e46bf53db13650cb7909
 name = 'github-workflow-conventions'
 source = 'include:public-cicd/skills/github-workflow-conventions/SKILL.md'
 commit = ''
-digest = 'sha256:57becacc4f194c51171a42e0ee03587e4a39365092991b174fcdeaf2f6153eff'
+digest = 'sha256:c253c175e4f547623da44bf8b97dc91fe2123b8fdf7c5022d09cbe680fa98a46'
 
 [[served]]
 name = 'incremental-approach'
@@ -160,7 +160,7 @@ digest = 'sha256:172cce362a43304061b89d2d2f479d831cb2569872d0aeebd04c8f0c3faf3ef
 name = 'scoop-distribution'
 source = 'include:public-cicd/skills/scoop-distribution/SKILL.md'
 commit = ''
-digest = 'sha256:304b1552ab820e18f338b5d83d39cba89ff0e91eb7cde1a20ca20bf46c0c67bd'
+digest = 'sha256:7dcf31cedad1b918c1a881b1cb4b67d9ec2d6a46ffe8f79aed4df07ba73e540a'
 
 [[served]]
 name = 'skill-authoring'
@@ -202,13 +202,13 @@ digest = 'sha256:bb47380b8076f98da183aa2c2179c27acf304423f8a63417947b705a349af9a
 kind = 'local-include'
 id = 'public-bindings'
 path = 'modules/bindings'
-digest = 'sha256:38c0b1e08894a936ca8e0a5bc6684bc4f81ce00d3dc5d3247a786692b90d5c21'
+digest = 'sha256:d628a5782ec703634d0d6636d500556b84beda0a7bc4017e8d60c56efdf1c142'
 
 [[item]]
 kind = 'local-include'
 id = 'public-cicd'
 path = 'modules/cicd'
-digest = 'sha256:98d9a38f072772a01c0817e2a730d1a98307f406c4d95baaadbdb3a0e868ef47'
+digest = 'sha256:84831f3e930b4ea7480b87c2712fe5b9a5bf137c262f6ecd5b5d91f8baceb614'
 
 [[item]]
 kind = 'local-include'

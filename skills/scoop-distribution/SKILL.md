@@ -1,7 +1,7 @@
 ---
 name: scoop-distribution
 description: "Windows Scoop channel: manifest templates in scripts/publish, the publish-scoop-manifest job, the shared bucket, adding a release target. Use when editing Scoop manifests, adding a CLI or release target, or debugging a Scoop install."
-# Content-Hash: blake3:c77f32995fa30b3770c37a71b97d6476300cbf8ee1485db278a36ff490d9191f
+# Content-Hash: blake3:e974dfb762c6d30fc497e9a254161a88134339ec49353b1f4671a2aec1e0d816
 ---
 
 # Scoop Distribution
@@ -14,16 +14,13 @@ release of the owning repo overwrites it wholesale.
 Per repo:
 
 <!-- ~keep The example manifest is supplied by the consuming product repository. -->
-<!-- ai-rulez-lint-ignore: AR402 ~keep -->
 
-- `scripts/publish/scoop.json` — which manifests to render, and which release asset each SHA
+- `scripts/publish/scoop.json` — which manifests to render, and which release asset each SHA <!-- ai-rulez-lint-ignore: AR402 ~keep -->
   placeholder binds to
 - `scripts/publish/<app>.json.tmpl` — the manifest template
 - a `publish-scoop-manifest` job, mirroring `publish-homebrew-formula` in the same workflow
 
-<!-- ai-rulez-lint-ignore: AR402 ~keep -->
-
-alef differs: `scripts/publish/scoop-manifests.json` with its own `commit-scoop-manifest.sh` and
+alef differs: `scripts/publish/scoop-manifests.json` with its own `commit-scoop-manifest.sh` and <!-- ai-rulez-lint-ignore: AR402 ~keep -->
 `compute-scoop-gate.sh`, and `scoop` is an opt-in release target. Read its `publish.yaml`.
 
 ## The two escaping traps

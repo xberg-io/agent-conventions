@@ -1,7 +1,7 @@
 ---
 name: github-workflow-conventions
 description: "Organize GitHub Actions workflows, name CI/release/deployment files, pin actions, and audit workflow references and stage boundaries. Use when creating, renaming, splitting, or reviewing workflows."
-# Content-Hash: blake3:61b8cd1ddd138e2412bdb5a626be51ed04ec4f0408bc2a624f702f4e2c1e5ceb
+# Content-Hash: blake3:da542daf7ea8434412a0c2be250b262c85066ef3c141a25693923020454caf5a
 ---
 
 # GitHub workflow conventions
@@ -57,9 +57,8 @@ A release may call a deployment workflow after its publication and verification 
   github-actions (org ADR-0019).
 
 <!-- ~keep org ADR-0015 runs ai-rulez at latest on purpose. -->
-<!-- ai-rulez-lint-ignore: AR021 ~keep -->
 
-- Tasks run `npx -y ai-rulez@latest`: ai-rulez is never pinned (org ADR-0015). Workflows use
+- Tasks run `npx -y ai-rulez@latest`: ai-rulez is never pinned (org ADR-0015). Workflows use <!-- ai-rulez-lint-ignore: AR021 ~keep -->
   `xberg-io/actions/setup-ai-rulez@v1`, which installs latest whatever `ai-rulez-version` says. The
   ai-rulez hook source in `poly.toml` uses the floating `revision = "v5"`; its hooks run on poly's
   `npm` channel, npx at the npm `latest` tag (org ADR-0017).
