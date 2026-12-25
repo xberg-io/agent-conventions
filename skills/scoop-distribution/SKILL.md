@@ -1,7 +1,7 @@
 ---
 name: scoop-distribution
 description: "Windows Scoop channel: manifest templates in scripts/publish, the publish-scoop-manifest job, the shared bucket, adding a release target. Use when editing Scoop manifests, adding a CLI or release target, or debugging a Scoop install."
-# Content-Hash: blake3:59e3ab631c3f5f06efcc7902513f7ff44a02521784ed07abcff7fd0468a74a50
+# Content-Hash: blake3:c77f32995fa30b3770c37a71b97d6476300cbf8ee1485db278a36ff490d9191f
 ---
 
 # Scoop Distribution
@@ -15,12 +15,14 @@ Per repo:
 
 <!-- ~keep The example manifest is supplied by the consuming product repository. -->
 <!-- ai-rulez-lint-ignore: AR402 ~keep -->
+
 - `scripts/publish/scoop.json` — which manifests to render, and which release asset each SHA
   placeholder binds to
 - `scripts/publish/<app>.json.tmpl` — the manifest template
 - a `publish-scoop-manifest` job, mirroring `publish-homebrew-formula` in the same workflow
 
 <!-- ai-rulez-lint-ignore: AR402 ~keep -->
+
 alef differs: `scripts/publish/scoop-manifests.json` with its own `commit-scoop-manifest.sh` and
 `compute-scoop-gate.sh`, and `scoop` is an opt-in release target. Read its `publish.yaml`.
 

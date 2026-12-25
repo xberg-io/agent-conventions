@@ -24,14 +24,14 @@ governance check, and an existing `publish.yaml` is named by the registries' OID
 entries (PyPI, npm, crates.io, RubyGems), so renaming it breaks publishing. Never rename those, or
 their `publish-<artifact>.yaml` siblings, to fit the table; the `release-` row is for new workflows.
 
-| Purpose | Filename | Display name |
-| --- | --- | --- |
-| Validation, build, or test without publication | `ci-<domain>.yaml` | `<Domain> CI` |
-| Independently scheduled or expensive test suite | `ci-<domain>-<suite>.yaml` | `<Domain> <Suite> CI` |
-| Publish versioned packages or images | `release-<artifact>.yaml` | `<Artifact> Release` |
-| Apply configuration or deploy an environment | `deploy-<target>.yaml` | `<Target> Deploy` |
-| Notifications or repository housekeeping | `maintenance-<purpose>.yaml` | `<Purpose> Maintenance` |
-| Only invoked through `workflow_call` | `reusable-<purpose>.yaml` | `<Purpose> (Reusable)` |
+| Purpose                                         | Filename                     | Display name            |
+| ----------------------------------------------- | ---------------------------- | ----------------------- |
+| Validation, build, or test without publication  | `ci-<domain>.yaml`           | `<Domain> CI`           |
+| Independently scheduled or expensive test suite | `ci-<domain>-<suite>.yaml`   | `<Domain> <Suite> CI`   |
+| Publish versioned packages or images            | `release-<artifact>.yaml`    | `<Artifact> Release`    |
+| Apply configuration or deploy an environment    | `deploy-<target>.yaml`       | `<Target> Deploy`       |
+| Notifications or repository housekeeping        | `maintenance-<purpose>.yaml` | `<Purpose> Maintenance` |
+| Only invoked through `workflow_call`            | `reusable-<purpose>.yaml`    | `<Purpose> (Reusable)`  |
 
 Keep one domain's normal CI in one primary workflow. Split suites for different schedules, permissions,
 or resource needs, not merely because they have separate jobs. Publication and deployment belong in
@@ -63,8 +63,10 @@ A release may call a deployment workflow after its publication and verification 
   (gh-actions-updater) owns the updates: the `gh-actions-updater-lint-pins` poly hook gates them and
   xberg-io/actions `reusable-actions-bump.yml` moves them. Renovate and Dependabot never manage
   github-actions (org ADR-0019).
+
 <!-- ~keep org ADR-0015 runs ai-rulez at latest on purpose. -->
 <!-- ai-rulez-lint-ignore: AR021 ~keep -->
+
 - Tasks run `npx -y ai-rulez@latest`: ai-rulez is never pinned (org ADR-0015). Workflows use
   `xberg-io/actions/setup-ai-rulez@v1`, which installs latest whatever `ai-rulez-version` says. The
   ai-rulez hook source in `poly.toml` uses the floating `revision = "v5"`; its hooks run on poly's

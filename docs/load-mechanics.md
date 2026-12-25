@@ -11,35 +11,35 @@ cannot load through a different configuration.
 
 ## Claude Code
 
-| Artifact | Observed behavior |
-|---|---|
-| Root `CLAUDE.md` | Visible at start, including from the nested start directory. |
-| Root `AGENTS.md` imported by `CLAUDE.md` | Visible in all three root starts. The root import marker was absent from all three nested starts; do not assume identical import resolution from every working directory. |
-| Nested `CLAUDE.md` | Absent at root start and after search; visible after reading a file in its directory, or starting there. |
-| Unscoped `.claude/rules/*.md` | Visible at start. |
-| Glob-scoped rule | Absent at start and after search; visible after a matching read. |
-| Skill description | Visible at start. |
-| Skill with `paths:` | Absent at root start and after search; visible after a matching read. |
-| Skill with `disable-model-invocation: true` | Absent from the start listing. |
-| Skill body | Absent at start; visible after explicit invocation. |
-| Agent description | Visible at start. |
-| MCP schemas | Excluded from the instruction probes through a strict empty MCP config; real-server startup deferral was measured separately below. |
+| Artifact                                    | Observed behavior                                                                                                                                                         |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Root `CLAUDE.md`                            | Visible at start, including from the nested start directory.                                                                                                              |
+| Root `AGENTS.md` imported by `CLAUDE.md`    | Visible in all three root starts. The root import marker was absent from all three nested starts; do not assume identical import resolution from every working directory. |
+| Nested `CLAUDE.md`                          | Absent at root start and after search; visible after reading a file in its directory, or starting there.                                                                  |
+| Unscoped `.claude/rules/*.md`               | Visible at start.                                                                                                                                                         |
+| Glob-scoped rule                            | Absent at start and after search; visible after a matching read.                                                                                                          |
+| Skill description                           | Visible at start.                                                                                                                                                         |
+| Skill with `paths:`                         | Absent at root start and after search; visible after a matching read.                                                                                                     |
+| Skill with `disable-model-invocation: true` | Absent from the start listing.                                                                                                                                            |
+| Skill body                                  | Absent at start; visible after explicit invocation.                                                                                                                       |
+| Agent description                           | Visible at start.                                                                                                                                                         |
+| MCP schemas                                 | Excluded from the instruction probes through a strict empty MCP config; real-server startup deferral was measured separately below.                                       |
 
 The initial input of the root-start probes ranged from 25,536 to 25,537 tokens, including Claude Code's own
 instructions and tool definitions. This is not the same quantity as repository instruction-text tokens.
 
 ## Codex
 
-| Artifact | Observed behavior |
-|---|---|
-| Root `AGENTS.md` | Visible at start. |
-| Nested `AGENTS.md` | Absent on a later read; visible when the session starts in its directory. |
-| Instruction size limit | A 50,000-byte instruction control retained its first marker and dropped its last marker under the default 32 KiB limit. |
-| Skill description with `paths:` | Listed at root start; paths did not gate its listing. |
-| Skill with `disable-model-invocation: true` | Also listed at start; do not assume Claude's frontmatter gate applies to Codex. |
-| Skill body | Absent at start; visible after explicit invocation. |
-| `.codex/agents/*.toml` | A directory-only agent was not visible. With multi-agent enabled and the agent explicitly registered through `agents.<name>.description` and `config_file`, its marker was visible. |
-| MCP schemas | Outside the instruction probe; a separate [offline code-mode probe](codex-mcp-mechanics.md) measures startup omission and runtime definition retrieval. |
+| Artifact                                    | Observed behavior                                                                                                                                                                   |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Root `AGENTS.md`                            | Visible at start.                                                                                                                                                                   |
+| Nested `AGENTS.md`                          | Absent on a later read; visible when the session starts in its directory.                                                                                                           |
+| Instruction size limit                      | A 50,000-byte instruction control retained its first marker and dropped its last marker under the default 32 KiB limit.                                                             |
+| Skill description with `paths:`             | Listed at root start; paths did not gate its listing.                                                                                                                               |
+| Skill with `disable-model-invocation: true` | Also listed at start; do not assume Claude's frontmatter gate applies to Codex.                                                                                                     |
+| Skill body                                  | Absent at start; visible after explicit invocation.                                                                                                                                 |
+| `.codex/agents/*.toml`                      | A directory-only agent was not visible. With multi-agent enabled and the agent explicitly registered through `agents.<name>.description` and `config_file`, its marker was visible. |
+| MCP schemas                                 | Outside the instruction probe; a separate [offline code-mode probe](codex-mcp-mechanics.md) measures startup omission and runtime definition retrieval.                             |
 
 The explicit-model root-start run used 20,074 input tokens. Codex usage after tool calls is cumulative over model
 requests, so its read/search totals must not be interpreted as initial context size. These observations agree with
@@ -70,11 +70,11 @@ An additional 2026-10-30 probe connected the actual published **ai-rulez 5.9.3**
 two-tool server; separate controlled configurations measured the full and read-only catalogs. Initialize replies
 identified version 5.9.3, and nonempty `tools/list` responses were retained.
 
-| Actual server configuration | Tools | Compact catalog + instructions bytes | Calibrated static estimate |
-|---|---:|---:|---:|
-| This repository: `find_skill`, `load_skill` | 2 | 4,465 | 1,678 tokens |
-| Full read-only catalog control | 38 | 78,427 | 29,478 tokens |
-| Full catalog control | 71 | 157,974 | 59,377 tokens |
+| Actual server configuration                 | Tools | Compact catalog + instructions bytes | Calibrated static estimate |
+| ------------------------------------------- | ----: | -----------------------------------: | -------------------------: |
+| This repository: `find_skill`, `load_skill` |     2 |                                4,465 |               1,678 tokens |
+| Full read-only catalog control              |    38 |                               78,427 |              29,478 tokens |
+| Full catalog control                        |    71 |                              157,974 |              59,377 tokens |
 
 These estimates reuse the instruction-text byte calibration; they are not native MCP token counts. The catalog
 includes output schemas, annotations and titles, not just model-facing input schemas. The eager CLI control
@@ -85,11 +85,11 @@ An SSE loopback fixture supplied responses, with a dummy API key and remote netw
 `sandbox-exec`; an explicit connection to `1.1.1.1:443` failed with `EPERM`. No hosted completion or token-count
 endpoint was called. The fixture's usage and cost fields are synthetic and are excluded from measurements.
 
-| CLI tool-search setting | Connected MCP tools advertised at init | MCP schemas in first Messages request | First request bytes |
-|---|---:|---:|---:|
-| Default/unset, configured server | 2 | 0 | 47,946 |
-| Default/unset, full catalog | 71 | 0 | 49,905 |
-| `ENABLE_TOOL_SEARCH=false`, full catalog | 71 | 71 | 151,320 |
+| CLI tool-search setting                  | Connected MCP tools advertised at init | MCP schemas in first Messages request | First request bytes |
+| ---------------------------------------- | -------------------------------------: | ------------------------------------: | ------------------: |
+| Default/unset, configured server         |                                      2 |                                     0 |              47,946 |
+| Default/unset, full catalog              |                                     71 |                                     0 |              49,905 |
+| `ENABLE_TOOL_SEARCH=false`, full catalog |                                     71 |                                    71 |             151,320 |
 
 With the default setting, both real catalogs appeared by tool name in the startup reminder, while `ToolSearch`
 and a `DeferredToolPlaceholder` carrying `defer_loading: true` replaced the MCP parameter schemas. Explicitly

@@ -12,18 +12,18 @@ released 5.11.0 (`npx -y ai-rulez@latest`), every native figure and leak result 
 
 ## agent-conventions
 
-| Check | exposure.py | Native | Recorded |
-|---|---:|---:|---:|
-| Claude start tokens, no MCP | 4,137 | 4,319 | 4,000 / 4,180 (11-04) |
-| Codex start tokens, no MCP | 4,551 | 4,998 | - |
-| Claude start tokens with the ai-rulez server | 5,282 (measured, 1,145) | 5,469 (`mcp_server_tokens = 1150`) | 5,145 against `claude=5350` (11-04) |
-| Codex start tokens with the ai-rulez server | 5,696 (measured) | 6,148 | - |
-| Claude skills at start / path-gated / user-only | 20 / 8 / 1 | 20 / 8 / 1 | 18 / 8 / 1 (11-04) |
-| Codex skills at start | 26 | 29 | - |
-| Leaks (Claude, Codex) | 0, 0 (1 accepted, Codex) | 0 (Claude inventory only) | 0 |
-| Descriptions over 250 characters | 0 | 0 (listing lines, max 240) | 0 |
-| Collisions | no check | 0 of 0 pairs | - |
-| `validate --strict --no-local`, 8 configurations | - | no findings | - |
+| Check                                            |              exposure.py |                             Native |                            Recorded |
+| ------------------------------------------------ | -----------------------: | ---------------------------------: | ----------------------------------: |
+| Claude start tokens, no MCP                      |                    4,137 |                              4,319 |               4,000 / 4,180 (11-04) |
+| Codex start tokens, no MCP                       |                    4,551 |                              4,998 |                                   - |
+| Claude start tokens with the ai-rulez server     |  5,282 (measured, 1,145) | 5,469 (`mcp_server_tokens = 1150`) | 5,145 against `claude=5350` (11-04) |
+| Codex start tokens with the ai-rulez server      |         5,696 (measured) |                              6,148 |                                   - |
+| Claude skills at start / path-gated / user-only  |               20 / 8 / 1 |                         20 / 8 / 1 |                  18 / 8 / 1 (11-04) |
+| Codex skills at start                            |                       26 |                                 29 |                                   - |
+| Leaks (Claude, Codex)                            | 0, 0 (1 accepted, Codex) |          0 (Claude inventory only) |                                   0 |
+| Descriptions over 250 characters                 |                        0 |         0 (listing lines, max 240) |                                   0 |
+| Collisions                                       |                 no check |                       0 of 0 pairs |                                   - |
+| `validate --strict --no-local`, 8 configurations |                        - |                        no findings |                                   - |
 
 Start tokens by kind, Claude, no MCP: instructions 2,972 against 3,158 (CLAUDE.md with the imported AGENTS.md),
 skills 1,096 against 1,090, agents 69 against 68, MCP server names 0 against 3. Codex: AGENTS.md 2,969 against 3,062,
@@ -33,18 +33,18 @@ skills 1,513 (26) against 1,933 (29). The recorded 11-04 figures differ by the c
 
 Start tokens without MCP. Leaks are violations after acceptances; every consumer here has none in either tool.
 
-| Repo | Claude exposure.py | Claude native | Codex exposure.py | Codex native | Accepted (exposure.py Claude/Codex; native) |
-|---|---:|---:|---:|---:|---|
-| xberg | 4,420 | 4,597 | 6,040 | 6,181 | 0/0; 0 |
-| xberg-enterprise | 4,774 | 4,954 | 5,681 | 6,177 | 0/0; 0 |
-| crawlberg | 4,401 | 4,562 | 5,319 | 5,374 | 0/1; 0 |
-| html-to-markdown | 4,382 | 4,564 | 5,298 | 5,363 | 0/1; 0 |
-| liter-llm | 4,305 | 4,485 | 4,814 | 5,184 | 0/1; 0 |
-| tree-sitter-language-pack | 4,377 | 4,565 | 4,938 | 5,322 | 0/1; 0 |
-| sceptre | 4,187 | 4,363 | 4,592 | 4,968 | 1/2; 2 |
-| alef | 4,312 | 4,489 | 4,817 | 5,323 | 0/0; 0 |
-| actions | 2,911 | 3,101 | 3,515 | 3,612 | 0/0; 0 |
-| paddle-to-onnx | 3,913 | 4,091 | 4,466 | 4,759 | 0/0; stale before this branch |
+| Repo                      | Claude exposure.py | Claude native | Codex exposure.py | Codex native | Accepted (exposure.py Claude/Codex; native) |
+| ------------------------- | -----------------: | ------------: | ----------------: | -----------: | ------------------------------------------- |
+| xberg                     |              4,420 |         4,597 |             6,040 |        6,181 | 0/0; 0                                      |
+| xberg-enterprise          |              4,774 |         4,954 |             5,681 |        6,177 | 0/0; 0                                      |
+| crawlberg                 |              4,401 |         4,562 |             5,319 |        5,374 | 0/1; 0                                      |
+| html-to-markdown          |              4,382 |         4,564 |             5,298 |        5,363 | 0/1; 0                                      |
+| liter-llm                 |              4,305 |         4,485 |             4,814 |        5,184 | 0/1; 0                                      |
+| tree-sitter-language-pack |              4,377 |         4,565 |             4,938 |        5,322 | 0/1; 0                                      |
+| sceptre                   |              4,187 |         4,363 |             4,592 |        4,968 | 1/2; 2                                      |
+| alef                      |              4,312 |         4,489 |             4,817 |        5,323 | 0/0; 0                                      |
+| actions                   |              2,911 |         3,101 |             3,515 |        3,612 | 0/0; 0                                      |
+| paddle-to-onnx            |              3,913 |         4,091 |             4,466 |        4,759 | 0/0; stale before this branch               |
 
 The other ten consumers with generated outputs (assets, docs-theme, homebrew-tap, infra, internal-docs,
 scoop-bucket, sdks, test-apps, test_documents, agent-conventions' main checkout) agree the same way: no leaks in

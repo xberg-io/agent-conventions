@@ -38,7 +38,7 @@ The budgets live in the consumer's `.ai-rulez/config.toml`, about 5% above the l
 
 ```toml
 [exposure]
-mcp_server_tokens = 1150  # the ai-rulez server restricted to find_skill and load_skill
+mcp_server_tokens = 1150 # the ai-rulez server restricted to find_skill and load_skill
 start_budget = 5750
 codex_start_budget = 6450
 ```
@@ -82,11 +82,11 @@ loaded, and estimates its start tokens when a transcript has no usage, with `sta
   auto-updating install cannot change the CLI mid-round. Script launchers are refused. `ai-rulez generate` runs with
   `HOME=RUN_DIR/generator-home` (its git and SSH configuration linked from the real home), so its include cache is
   private to the run.
-Paid execution requires an explicit policy. `--hard-budget --budget-ledger PATH --budget-usd 55` routes
-agents and judges through the reserved egress gateway, caps output at 4,096 tokens and confines CLI network and
-credential-file access. See [the price bound, offline proofs and limitations](hard-budget.md) before use.
-`--allow-soft-budget` remains a separate prospective-accounting opt-in and cannot guarantee a dollar ceiling.
-Never mix policies or reuse the historical invalid attempt's ledger; `study.toml` records each round's choices.
+  Paid execution requires an explicit policy. `--hard-budget --budget-ledger PATH --budget-usd 55` routes
+  agents and judges through the reserved egress gateway, caps output at 4,096 tokens and confines CLI network and
+  credential-file access. See [the price bound, offline proofs and limitations](hard-budget.md) before use.
+  `--allow-soft-budget` remains a separate prospective-accounting opt-in and cannot guarantee a dollar ceiling.
+  Never mix policies or reuse the historical invalid attempt's ledger; `study.toml` records each round's choices.
 
 - `harness.py judge RUN_DIR --model M` grades criteria; `judge-validate RUN_DIR --model M --second-model M2` computes
   Cohen's kappa per criterion and the mutation-test TPR/TNR. Swap-domain and wrong-path mutants change only a term or

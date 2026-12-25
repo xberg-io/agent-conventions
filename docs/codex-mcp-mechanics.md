@@ -12,10 +12,10 @@ It does not substitute a custom provider or override tool-search features. The i
 `supports_search_tool = true`. The stdio server uses the documented
 [MCP configuration](https://learn.chatgpt.com/docs/extend/mcp).
 
-| Control | Actual server tools | MCP definitions in initial request | Runtime metadata roster | Definition returned by metadata lookup |
-|---|---:|---:|---:|---|
-| Two-tool control | 2 | 0 | 2 | `mcp__ai_rulez__find_skill` |
-| Full catalog | 71 | 0 | 71 | `mcp__ai_rulez__add_include` |
+| Control          | Actual server tools | MCP definitions in initial request | Runtime metadata roster | Definition returned by metadata lookup |
+| ---------------- | ------------------: | ---------------------------------: | ----------------------: | -------------------------------------- |
+| Two-tool control |                   2 |                                  0 |                       2 | `mcp__ai_rulez__find_skill`            |
+| Full catalog     |                  71 |                                  0 |                      71 | `mcp__ai_rulez__add_include`           |
 
 Code mode sends tool definitions through `input` items with `type = "additional_tools"`, including the
 `functions` namespace and `exec` custom tool. Inspecting only a top-level `tools` array would incorrectly describe

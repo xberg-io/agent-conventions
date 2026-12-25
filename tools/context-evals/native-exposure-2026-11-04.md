@@ -6,14 +6,14 @@ Native figures come from `ai-rulez exposure` and `ai-rulez exposure leakage --ar
 repository by `areas.py`. The exposure.py figure is its legacy estimate (start bytes / 3.9) without MCP schemas, since
 the native report counts no MCP tool schemas.
 
-| Repo | exposure.py claude (legacy, no MCP) | native start tokens | native / legacy | Leaks (exposure.py / native) |
-|---|---:|---:|---:|---|
-| agent-conventions | 4,000 | 4,180 | 1.045 | 0 / 0 |
-| xberg | 4,420 | 4,591 | 1.039 | 0 / 0 |
-| sceptre | 4,187 | 4,360 | 1.041 | 0 / 0 |
-| liter-llm | 4,305 | 4,479 | 1.040 | 0 / 0 |
-| alef | 4,312 | 4,483 | 1.040 | 0 / 0 |
-| actions | 2,911 | 3,098 | 1.064 | 0 / 0 |
+| Repo              | exposure.py claude (legacy, no MCP) | native start tokens | native / legacy | Leaks (exposure.py / native) |
+| ----------------- | ----------------------------------: | ------------------: | --------------: | ---------------------------- |
+| agent-conventions |                               4,000 |               4,180 |           1.045 | 0 / 0                        |
+| xberg             |                               4,420 |               4,591 |           1.039 | 0 / 0                        |
+| sceptre           |                               4,187 |               4,360 |           1.041 | 0 / 0                        |
+| liter-llm         |                               4,305 |               4,479 |           1.040 | 0 / 0                        |
+| alef              |                               4,312 |               4,483 |           1.040 | 0 / 0                        |
+| actions           |                               2,911 |               3,098 |           1.064 | 0 / 0                        |
 
 Both classify agent-conventions' 27 skills the same way: 18 at start, 8 path-gated, 1 user-only. The token estimates
 differ by a constant factor of about 4%, which is an estimator choice, not a classification disagreement. The

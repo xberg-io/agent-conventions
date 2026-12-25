@@ -1,7 +1,7 @@
 ---
 name: tracing-conventions
 description: "Rust tracing contract: level semantics, span and field naming, emit-vs-install, instrumentation checklist. Use when adding spans or events, wiring a subscriber, or reviewing instrumentation."
-# Content-Hash: blake3:1580529aae56bc2ca55a142986e0f0732bd97d113bc23f0a782b2f82ad694f0f
+# Content-Hash: blake3:c0043397bd60cdb565a08eb9f3cea94d20f891cb5f9c7561c99fb26d422aa600
 ---
 
 # Tracing conventions
@@ -10,13 +10,13 @@ description: "Rust tracing contract: level semantics, span and field naming, emi
 
 ## Level semantics (authoritative)
 
-| Level | Meaning |
-|-------|---------|
-| `ERROR` | Unrecoverable failure or data loss. |
+| Level   | Meaning                                                                                           |
+| ------- | ------------------------------------------------------------------------------------------------- |
+| `ERROR` | Unrecoverable failure or data loss.                                                               |
 | `WARN`  | Degraded but continuing — recovered parse, fallback taken, truncation, skipped/unsupported input. |
-| `INFO`  | Significant state changes. Keep sparse: a single operation must not spam INFO. |
-| `DEBUG` | Flow detail — pipeline-stage boundaries, counts, resolved options. |
-| `TRACE` | Per-item / per-node detail. Disabled in production. |
+| `INFO`  | Significant state changes. Keep sparse: a single operation must not spam INFO.                    |
+| `DEBUG` | Flow detail — pipeline-stage boundaries, counts, resolved options.                                |
+| `TRACE` | Per-item / per-node detail. Disabled in production.                                               |
 
 `RUST_LOG` (env-filter) always takes precedence over a caller-supplied default level.
 

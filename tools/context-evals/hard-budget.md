@@ -96,7 +96,6 @@ comparison and paid judging reject a different execution policy. An old report c
 rubric/taxonomy versions and final ledger snapshot alongside the round. Recheck the official pricing before
 using this dated policy; it assumes those documented prices, not undisclosed or future account-specific charges.
 
-
 ## Reviewed recovery within the same ceiling
 
 A controller-policy change is refused by normal ledger construction. `gateway.recover_round` is a separate,
@@ -163,7 +162,6 @@ This is an offline protocol change, not a reclassification or recovery of the st
 Its existing charges, raw artifacts and failed trials remain unchanged. Passing mock-provider/native-CLI
 controls authorizes no new paid request, recovery or continuation manifest.
 
-
 ## Immutable continuation of a reviewed collection
 
 `continue` is a separate operation from `run --resume`. Its SHA-bound manifest enumerates every original and
@@ -202,7 +200,6 @@ helpers retain their success-conditional diagnostic semantics. Primary criterion
 applicable answered criterion is validated; certified bounded nonanswers contribute zero. No continuation,
 financial migration, new round or paid request follows automatically from producing a manifest or report.
 
-
 Local request-policy failures record only fixed error codes and bounded structural counts, presence flags and
 known content/tool-name enums. Unknown names and error messages are projected to `unknown` or
 `unclassified_policy_failure`; prompts, arbitrary request keys/values, credentials and arbitrary exception strings are
@@ -215,7 +212,6 @@ If interrupted, an isolated subprocess is terminated and its bounded captured ou
 propagates. These files are separate from completed trial records and do not establish completion, valid tool
 usage, a final answer or financial attribution for an interrupted request. Already lost output cannot be
 recovered retrospectively; unassigned historical request rows remain charged and unchanged.
-
 
 A version-2 continuation is limited to one reviewed extension of the version-1 plan. It imports the two source
 runs by immutable header, transcript and metadata hashes, retaining each session's original epoch, policy,
@@ -241,7 +237,6 @@ retained uncertainty. Producing or validating this plan never authorizes a recov
 
 The lost refusal might have reflected model behavior. Its unknown outcome is a limitation of the replacement
 method, even though the replacement is declared without seeing or selecting an earlier answer.
-
 
 Version-2 collection admission additionally requires explicit operational-receipt initialization after the
 reviewed financial epoch has been admitted. `initialize_collection_receipts(plan)` creates only the two

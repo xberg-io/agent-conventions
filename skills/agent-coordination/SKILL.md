@@ -1,7 +1,7 @@
 ---
 name: agent-coordination
 description: "Dispatch, monitor, recover and verify subagents and worktree peers in a shared repo. Use when spawning a subagent, checking a quiet one, merging an agent's branch, or writing a brief for another agent."
-# Content-Hash: blake3:86db00e09e3b2beb13ceec38fb2f86b482abc110897b64c3e615f9216f7f21de
+# Content-Hash: blake3:b8ff448b10133f19f481d831011147daa2150e9e4844981be22f03cc6b09d0f5
 ---
 
 # Agent Coordination
@@ -75,7 +75,7 @@ git ls-files | while read -r f; do [ -e "$f" ] || echo "MISSING: $f"; done
 
 A peer reached through cross-session messaging, not spawned by you, can edit the same main working
 tree you are releasing from or relying on as a baseline — worktree isolation only covers agents
-*you* spawn. Check `git status --porcelain` before every merge and before every tag; foreign dirt
+_you_ spawn. Check `git status --porcelain` before every merge and before every tag; foreign dirt
 is not hypothetical. If you find it: preserve first (`git diff > rescue.patch` plus byte copies),
 tell the peer explicitly where their work is safe, then reconcile — never `stash`/`checkout --`
 /`reset`/`clean` over it. Publish a file-ownership map (locked/free by path) early when multiple

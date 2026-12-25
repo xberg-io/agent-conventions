@@ -18,13 +18,13 @@ x-ai-rulez:
 
 ## Level semantics (authoritative)
 
-| Level | Meaning |
-|-------|---------|
-| `ERROR` | Unrecoverable failure or data loss. |
+| Level   | Meaning                                                                                           |
+| ------- | ------------------------------------------------------------------------------------------------- |
+| `ERROR` | Unrecoverable failure or data loss.                                                               |
 | `WARN`  | Degraded but continuing — recovered parse, fallback taken, truncation, skipped/unsupported input. |
-| `INFO`  | Significant state changes. Keep sparse: a single operation must not spam INFO. |
-| `DEBUG` | Flow detail — pipeline-stage boundaries, counts, resolved options. |
-| `TRACE` | Per-item / per-node detail. Disabled in production. |
+| `INFO`  | Significant state changes. Keep sparse: a single operation must not spam INFO.                    |
+| `DEBUG` | Flow detail — pipeline-stage boundaries, counts, resolved options.                                |
+| `TRACE` | Per-item / per-node detail. Disabled in production.                                               |
 
 `RUST_LOG` (env-filter) always takes precedence over a caller-supplied default level.
 

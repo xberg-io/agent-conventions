@@ -23,12 +23,14 @@ Per repo:
 
 <!-- ~keep The example manifest is supplied by the consuming product repository. -->
 <!-- ai-rulez-lint-ignore: AR402 ~keep -->
+
 - `scripts/publish/scoop.json` — which manifests to render, and which release asset each SHA
   placeholder binds to
 - `scripts/publish/<app>.json.tmpl` — the manifest template
 - a `publish-scoop-manifest` job, mirroring `publish-homebrew-formula` in the same workflow
 
 <!-- ai-rulez-lint-ignore: AR402 ~keep -->
+
 alef differs: `scripts/publish/scoop-manifests.json` with its own `commit-scoop-manifest.sh` and
 `compute-scoop-gate.sh`, and `scoop` is an opt-in release target. Read its `publish.yaml`.
 

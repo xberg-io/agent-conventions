@@ -81,7 +81,7 @@ git ls-files | while read -r f; do [ -e "$f" ] || echo "MISSING: $f"; done
 
 A peer reached through cross-session messaging, not spawned by you, can edit the same main working
 tree you are releasing from or relying on as a baseline — worktree isolation only covers agents
-*you* spawn. Check `git status --porcelain` before every merge and before every tag; foreign dirt
+_you_ spawn. Check `git status --porcelain` before every merge and before every tag; foreign dirt
 is not hypothetical. If you find it: preserve first (`git diff > rescue.patch` plus byte copies),
 tell the peer explicitly where their work is safe, then reconcile — never `stash`/`checkout --`
 /`reset`/`clean` over it. Publish a file-ownership map (locked/free by path) early when multiple

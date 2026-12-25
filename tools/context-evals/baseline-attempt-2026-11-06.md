@@ -5,10 +5,10 @@
 [ADR-0021](../../adrs/0021-judge-context-evaluations-with-opus-5-5-under-a-55-dollar-round-ceiling.md); counts and
 costs are in [baseline-attempt-2026-11-06.json](baseline-attempt-2026-11-06.json).
 
-| Consumer | Ref | Tune sessions | Collected | Failed | Judged (Opus 5.5) |
-|---|---|---:|---:|---:|---:|
-| Sceptre | `4828941` | 48 | 48 | 0 | 48 |
-| Xberg | `7090e72` | 138 | 124 | 14 | 0 |
+| Consumer | Ref       | Tune sessions | Collected | Failed | Judged (Opus 5.5) |
+| -------- | --------- | ------------: | --------: | -----: | ----------------: |
+| Sceptre  | `4828941` |            48 |        48 |      0 |                48 |
+| Xberg    | `7090e72` |           138 |       124 |     14 |                 0 |
 
 Subject `claude-sonnet-5-5`, three repeats, eight turns, 180-second timeout, one worker, hard-budget gateway
 (protocol `hard-gateway-5`, policy `anthropic-standard-sonnet-opus-2026-11-06-1`, $55 ceiling), controller `b801c2e`

@@ -22,7 +22,7 @@ the underlying material. **Know which you are holding before deciding anything.*
 ## Public records are not confidential data
 
 Municipal corpora scraped from public authority websites are public records. US local-government
-ordinances, agendas, minutes and resolutions are *edicts of government* and carry no copyright at
+ordinances, agendas, minutes and resolutions are _edicts of government_ and carry no copyright at
 all; the test-documents repo's `ATTRIBUTIONS.md` vendors City of Sugar Land records into a
 **public** repo on exactly that basis. For this class of material:
 
@@ -36,13 +36,13 @@ page-level review that catches content-destroying extraction bugs no text metric
 
 ## Two things still need a decision, not an assumption
 
-1. *Redistribution is not the same question as use.* Edicts of government cover the authority's own
+1. _Redistribution is not the same question as use._ Edicts of government cover the authority's own
    official works. Third-party material merely **filed with** an authority (a contractor's bid, a
    consultant's report, a campaign-finance form completed by an individual) can retain the filer's
    copyright even though the authority publishes it. Bulk republication of personal details remains
    a live consideration under GDPR/CCPA-style regimes, which public availability weakens but does
    not fully answer. And the partner agreement governs independently of all of it.
-2. *Repo visibility is a fact to check, not to infer.* `xberg-io/test_documents` is **public**. Run
+2. _Repo visibility is a fact to check, not to infer._ `xberg-io/test_documents` is **public**. Run
    `gh repo view <repo> --json visibility` before proposing to commit corpus-derived bytes, and
    state the result when asking a human to approve; an approval given without it is not informed.
 

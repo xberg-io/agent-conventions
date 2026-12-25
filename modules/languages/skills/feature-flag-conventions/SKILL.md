@@ -17,15 +17,15 @@ Shared concerns use the **same flag name with the same semantics** in every libr
 
 ## Standard flags
 
-| Flag | Meaning | Default | Notes |
-|------|---------|---------|-------|
-| *(none)* `tracing` | Structured tracing is **always-on**, never a feature. | — | `tracing` is a non-optional dependency. Do not gate span emission. Un-gate any legacy optional `tracing` feature. |
-| `otel` | Opt-in OpenTelemetry / OTLP export layer, on top of always-on tracing. | off | Pulls `tracing-opentelemetry` + the `opentelemetry*` stack. This is the only observability feature. Reconcile any always-on OTLP deps behind it. |
-| `mcp` | Embedded Model Context Protocol server (stdio transport). | off | |
-| `mcp-http` | MCP Streamable HTTP transport; implies `mcp`. | off | `mcp-http = ["mcp", ...]`. |
-| `mimalloc` | Select the mimalloc global allocator. | off | Mutually exclusive with `jemalloc`; see the allocator rule below. |
-| `jemalloc` | Select the jemalloc global allocator. | off | Mutually exclusive with `mimalloc`. |
-| `cuda` / `metal` / `mkl` / `accelerate` | Device / BLAS acceleration backends where a crate exposes them. | off | Same names wherever acceleration is offered. |
+| Flag                                    | Meaning                                                                | Default | Notes                                                                                                                                            |
+| --------------------------------------- | ---------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| _(none)_ `tracing`                      | Structured tracing is **always-on**, never a feature.                  | —       | `tracing` is a non-optional dependency. Do not gate span emission. Un-gate any legacy optional `tracing` feature.                                |
+| `otel`                                  | Opt-in OpenTelemetry / OTLP export layer, on top of always-on tracing. | off     | Pulls `tracing-opentelemetry` + the `opentelemetry*` stack. This is the only observability feature. Reconcile any always-on OTLP deps behind it. |
+| `mcp`                                   | Embedded Model Context Protocol server (stdio transport).              | off     |                                                                                                                                                  |
+| `mcp-http`                              | MCP Streamable HTTP transport; implies `mcp`.                          | off     | `mcp-http = ["mcp", ...]`.                                                                                                                       |
+| `mimalloc`                              | Select the mimalloc global allocator.                                  | off     | Mutually exclusive with `jemalloc`; see the allocator rule below.                                                                                |
+| `jemalloc`                              | Select the jemalloc global allocator.                                  | off     | Mutually exclusive with `mimalloc`.                                                                                                              |
+| `cuda` / `metal` / `mkl` / `accelerate` | Device / BLAS acceleration backends where a crate exposes them.        | off     | Same names wherever acceleration is offered.                                                                                                     |
 
 ## Rules
 

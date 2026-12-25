@@ -5,9 +5,9 @@ Protocol choices and review owners are in [study.toml](study.toml); machine-read
 [baseline-attempt-2026-10-30.json](baseline-attempt-2026-10-30.json).
 
 | Consumer | Expected tune sessions | Collected | Failed |
-|---|---:|---:|---:|
-| Xberg | 138 | 128 | 2 |
-| Sceptre | 48 | 48 | 0 |
+| -------- | ---------------------: | --------: | -----: |
+| Xberg    |                    138 |       128 |      2 |
+| Sceptre  |                     48 |        48 |      0 |
 
 Both consumers used three repeats, `claude-sonnet-5-5`, eight turns and a 180-second timeout. The Xberg failures
 hit the turn limit. Separate detached worktrees protected both main checkouts. Resumption reuses saved sessions
@@ -56,10 +56,10 @@ There are 378 cached judge replies from distinct Sonnet 5.5 and Sonnet 5 models.
 judge-validity report. A [cached-only diagnostic](judge-validation-partial-2026-10-30.json) covers every reference
 and available mutation for 15 of 16 Sceptre cases and 4 of 46 Xberg cases, with no sampled session answers:
 
-| Selected reference/mutation subset | TPR | TNR | Overall judge valid |
-|---|---:|---:|---|
-| Sceptre | 0.467 | 0.905 | No |
-| Xberg | 0.250 | 0.700 | No |
+| Selected reference/mutation subset |   TPR |   TNR | Overall judge valid |
+| ---------------------------------- | ----: | ----: | ------------------- |
+| Sceptre                            | 0.467 | 0.905 | No                  |
+| Xberg                              | 0.250 | 0.700 | No                  |
 
 This coverage is selected and incomplete. Do not interpret it as an unbiased validity estimate for either corpus.
 No criteria scores count when global mutation validation fails, even if individual criteria have kappa >= 0.6.
