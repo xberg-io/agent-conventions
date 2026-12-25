@@ -6,6 +6,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Changed
+
+- The `poly-lint-format` skill follows poly 0.40.0: rbcop lints Ruby, and the reusable workflow takes the poly
+  version from the caller's `mise.toml`.
+
 ## [1.13.0] - 2026-12-24
 
 ### Changed

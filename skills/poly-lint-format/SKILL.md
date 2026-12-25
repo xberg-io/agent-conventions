@@ -1,7 +1,7 @@
 ---
 name: poly-lint-format
 description: "poly, the multi-language linter and formatter: engines, lint and fmt commands, poly.toml, severity, the uncomment pass, CI workflow. Use when linting, formatting or configuring poly.toml."
-# Content-Hash: blake3:833a94ac5f6c51f8e4447c5b244887a5096571d605e7d0ef4dd992a0986e21c4
+# Content-Hash: blake3:da20988d59d63f5e6dbfdfaa389f447be10c2cea2af96346ef7285295b73e2dd
 ---
 
 # Poly
@@ -11,7 +11,8 @@ Poly is a single-binary multi-language linter and formatter, configured per repo
 ## Engines
 
 - Bundled: ruff (Python), oxc (JS/TS/JSON), taplo (TOML), rumdl (Markdown), sqruff (SQL), mago (PHP), YAML,
-  CSS/SCSS, GraphQL, HCL, Dockerfile, rubyfmt (Ruby format only), markup_fmt (HTML/Vue/Svelte format only).
+  CSS/SCSS, GraphQL, HCL, Dockerfile, rbcop (Ruby lint, offences are errors; `[engines.rbcop] formatter` picks
+  rbcop or rubyfmt), markup_fmt (HTML/Vue/Svelte format only).
 - Automatic when on `PATH`: rustfmt, gofmt, shellcheck. Opt-in: shfmt and the first-party formatters of Zig,
   Java, Kotlin, R, Swift, Dart, Gleam.
 - Whole-project phase: cargo clippy and the other configured workspace tools.
@@ -84,7 +85,8 @@ Run linting and formatting validation in CI via the shared reusable workflow:
 uses: xberg-io/actions/.github/workflows/reusable-validate.yml@v1
 ```
 
-This workflow pins poly through its `poly-version` input (default `v0.36.1`), sets `POLY_TRUST=1` and runs
-`poly fmt .` then `poly lint .` with optional inputs `setup-rust` and `setup-python`.
+This workflow installs the poly version the caller's `mise.toml` pins (0.40.0 or newer; its `poly-version` input
+defaults to `auto`, so leave it unset), sets `POLY_TRUST=1` and runs `poly fmt .` then `poly lint .` with optional
+inputs `setup-rust` and `setup-python`.
 
 After making changes, run the formatting dry run and `poly lint` on the changed paths.

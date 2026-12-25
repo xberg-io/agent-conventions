@@ -4,7 +4,7 @@
 version = 1
 ai_rulez_version = '5.20.0'
 scope = 'all'
-tree = 'sha256:6e716827f12b4a8379ab30a276640912c46ab31a813a196a589d6bcfb7663630'
+tree = 'sha256:3d61c0cf9aa7ac7539ecf4bad4d134976a6016fa59e9b1a7878ea8f605016fee'
 
 [[served]]
 name = 'adr-authoring'
@@ -16,13 +16,13 @@ digest = 'sha256:62662bab0dc50dbc1ec0e42b0bdc4faa961d0fe1b6655aee247a77175661387
 name = 'agent-coordination'
 source = 'include:public-core/skills/agent-coordination/SKILL.md'
 commit = ''
-digest = 'sha256:496bf60b5d58799ea58b717fa0fe70984ad4e2e6298053de2e767fbe5e4d9ad6'
+digest = 'sha256:5ddd6403d6dc9516e583a20a98645ba998070e2dde6be688ca7fd0df81047de2'
 
 [[served]]
 name = 'basemind-tools'
 source = 'include:public-core/skills/basemind-tools/SKILL.md'
 commit = ''
-digest = 'sha256:ff5cf13e1d705a00567e6ea1f4e4ea2774fd8d7e780f53586bb41727a10c4478'
+digest = 'sha256:f99c00fa215c508b6b2d773cc4dc67fc003151d92e7560e4ac356a4426220eba'
 
 [[served]]
 name = 'binding-architecture'
@@ -70,7 +70,7 @@ digest = 'sha256:8f41215233c26441abed2b18f35575ce6b5614f91d9bef4885d550322542d4a
 name = 'document-corpus-handling'
 source = 'modules/document-corpora/skills/document-corpus-handling'
 commit = ''
-digest = 'sha256:79659b01f55466e6f65270ab51b7a5a1b6b92717e69da46f0151c116b168cd35'
+digest = 'sha256:d100edb11681dbe550e0183907e7f4a6d5ecb88c1711120baf675b671ed78d65'
 
 [[served]]
 name = 'e2e-generation'
@@ -88,7 +88,7 @@ digest = 'sha256:fbc7d452c7171e71341578b6c7a56fc2c87031c0ce15d35884bc3260e04ff68
 name = 'feature-flag-conventions'
 source = 'include:public-languages/skills/feature-flag-conventions/SKILL.md'
 commit = ''
-digest = 'sha256:72ab88042d36374449285381c76935c2032bbd9b5f552d18f4e1c19f120b093c'
+digest = 'sha256:edda32c9f92337904f8f88ecd986de6844e4e0d805bfcc1fac3515848c7cc6e0'
 
 [[served]]
 name = 'gcloud-conventions'
@@ -100,7 +100,7 @@ digest = 'sha256:1846207fdcfc0b4de03a309fcb11702d6ec056f1af2e46bf53db13650cb7909
 name = 'github-workflow-conventions'
 source = 'include:public-cicd/skills/github-workflow-conventions/SKILL.md'
 commit = ''
-digest = 'sha256:e1b07fab8f2d2b4e451704aa3e3dc7f229553ff64efc80060bc128a107837e6d'
+digest = 'sha256:57becacc4f194c51171a42e0ee03587e4a39365092991b174fcdeaf2f6153eff'
 
 [[served]]
 name = 'incremental-approach'
@@ -142,7 +142,7 @@ digest = 'sha256:2700d984ba10baa2e16ed19b48cc8fd5f7351776f2ce03f6712394d3912f91c
 name = 'poly-lint-format'
 source = 'include:public-core/skills/poly-lint-format/SKILL.md'
 commit = ''
-digest = 'sha256:8aeecc81ec712d2eb0dae015b20501b0e9803459bb041eab46c54c6feb24d525'
+digest = 'sha256:1f85207fe9d6f48b747dbfcee21211f6cc6c0a1b504e34567c66d33a8701bc21'
 
 [[served]]
 name = 'pull-requests'
@@ -160,7 +160,7 @@ digest = 'sha256:172cce362a43304061b89d2d2f479d831cb2569872d0aeebd04c8f0c3faf3ef
 name = 'scoop-distribution'
 source = 'include:public-cicd/skills/scoop-distribution/SKILL.md'
 commit = ''
-digest = 'sha256:6e9b84f5dbda314cf743a4e92178642674143d36d8b7ceef2eab6cb057581c07'
+digest = 'sha256:304b1552ab820e18f338b5d83d39cba89ff0e91eb7cde1a20ca20bf46c0c67bd'
 
 [[served]]
 name = 'skill-authoring'
@@ -178,7 +178,7 @@ digest = 'sha256:9b79adf527a12b1fe6d901de912efebdebb93af3b44bd21b385833e4006c48e
 name = 'tracing-conventions'
 source = 'include:public-languages/skills/tracing-conventions/SKILL.md'
 commit = ''
-digest = 'sha256:6b41c52c1e88c3251b6c85f5196b0cd536a41f63ad5ba0862485d569259457e0'
+digest = 'sha256:ac97884e121c7f0708909e7675b22445026a9aeef7f6404a0799c48e317d0f1c'
 
 [[served]]
 name = 'verification-harness'
@@ -202,19 +202,19 @@ digest = 'sha256:bb47380b8076f98da183aa2c2179c27acf304423f8a63417947b705a349af9a
 kind = 'local-include'
 id = 'public-bindings'
 path = 'modules/bindings'
-digest = 'sha256:0623b9904116139f9a85c6825d91461e82ef8abc44bdfb22fdd78f6799826168'
+digest = 'sha256:38c0b1e08894a936ca8e0a5bc6684bc4f81ce00d3dc5d3247a786692b90d5c21'
 
 [[item]]
 kind = 'local-include'
 id = 'public-cicd'
 path = 'modules/cicd'
-digest = 'sha256:3f46c86a0a78279769cdb8a90e9f7dd1c9f725e0f2441dc808d98d8065a33145'
+digest = 'sha256:98d9a38f072772a01c0817e2a730d1a98307f406c4d95baaadbdb3a0e868ef47'
 
 [[item]]
 kind = 'local-include'
 id = 'public-core'
 path = 'modules/core'
-digest = 'sha256:1de07c280409961297cb400fc412efdb2edca7d4ad3ba0f4327f73025dc7cf59'
+digest = 'sha256:f3ab98228de91db4d6efaec0475ea25ecd556f8a29e9383d1c7022e1c7650d31'
 
 [[item]]
 kind = 'local-include'
@@ -226,7 +226,7 @@ digest = 'sha256:25786e0ec9d18ef6dcd5f1a66f1eaaa53894e7fc03964a72e1c59e0a93db098
 kind = 'local-include'
 id = 'public-languages'
 path = 'modules/languages'
-digest = 'sha256:6d55e16e09324fde4481efed7f96d49d612ed439fc7dbc910fcd07d0215c3857'
+digest = 'sha256:a0384a542c714eb7b97033ec83f6eecec7d02b2446551b3d5961ba603f677385'
 
 [[item]]
 kind = 'skill'
