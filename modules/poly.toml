@@ -1,4 +1,4 @@
-required_version = ">=0.36.0"
+required_version = ">=0.40.0"
 
 # ~keep OKF title metadata is not a second rendered Markdown heading.
 [per_file_ignores]

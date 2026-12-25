@@ -1,13 +1,7 @@
-required_version = ">=0.36.0"
+required_version = ">=0.40.0"
 
 [engines.rumdl.lang.markdown.lint]
 disable = ["MD012", "MD013", "MD024", "MD033", "MD036", "MD041", "MD046", "MD051", "MD076"]
-
-[engines.rumdl.lang.markdown.format]
-# MD025 stays enabled for lint but disabled for fmt: rumdl's autofix for a second
-# level-1 heading demotes every heading that follows it, which silently reparents a
-# whole CHANGELOG under [Unreleased] and breaks release-note extraction. ~keep
-disable = ["MD012", "MD013", "MD024", "MD033", "MD036", "MD041", "MD046", "MD051", "MD076", "MD025"]
 
 [engines.typos]
 # typos is opt-in in poly v2; this keeps the v1 default (on).
@@ -56,10 +50,10 @@ preserve_patterns = [
 stages = ["pre-commit"]
 
 [hooks.builtin]
-lint = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json", "/adrs/**"] }
-fmt = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json", "/adrs/**"] }
+lint = { enabled = true }
+fmt = { enabled = true }
 commit = { stages = ["commit-msg"] }
-file_safety = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json"] }
+file_safety = { enabled = true }
 
 [tools.actionlint]
 enabled = true
@@ -71,7 +65,7 @@ revision = "v5"
 hooks = ["ai-rulez-validate"]
 
 [discovery]
-exclude = ["/.ai-rulez/.generated-manifest.json", "/adrs/**"]
+exclude = ["/.ai-rulez/.generated-manifest.json", "/adrs/**", "**/*.lock"]
 
 [engines.harper]
 enabled = true
