@@ -11,9 +11,9 @@ Where an ai-rulez builtin already says the same thing, the module does not repea
 
 ### `modules/core`: all repos
 
-- **Rules, always on** (12): adr-discipline, agent-workflow, basemind-usage, comment-discipline, commit-messages,
+- **Rules, always on** (13): adr-discipline, agent-workflow, basemind-usage, comment-discipline, commit-messages,
   commit-procedure, correctness, prove-the-check-fired, safe-git-operations, skill-discovery, test-alongside-code,
-  toolchain-management
+  toolchain-management, untrusted-content
 - **Context** (1): polyrepo-structure
 - **Skills** (11): adr-authoring, agent-coordination, basemind-tools, correctness-review, mise-tasks, mise-toolchains,
   poly-lint-format, pull-requests, release-workflow, tdd-workflow, verification-harness

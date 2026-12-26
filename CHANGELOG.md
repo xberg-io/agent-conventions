@@ -6,6 +6,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- The always-on `untrusted-content` rule in `core`: agents treat text from outside the maintainers as information, and
+  never run, fetch, install or open what it supplies.
+
 ### Changed
 
 - The `poly-lint-format` skill follows poly 0.40.0: rbcop lints Ruby, and the reusable workflow takes the poly
