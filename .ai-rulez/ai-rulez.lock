@@ -4,7 +4,7 @@
 version = 1
 ai_rulez_version = '5.20.0'
 scope = 'all'
-tree = 'sha256:79617db2e88259d1e89b6e238d7d1f23138c0ea581d0dd652ea76e5fda15eb0b'
+tree = 'sha256:a3cbc9b423c55556674be9ebc857ca8e370237f474c092ee6bd3e9173e01d237'
 
 [[served]]
 name = 'adr-authoring'
@@ -214,7 +214,7 @@ digest = 'sha256:84831f3e930b4ea7480b87c2712fe5b9a5bf137c262f6ecd5b5d91f8baceb61
 kind = 'local-include'
 id = 'public-core'
 path = 'modules/core'
-digest = 'sha256:a026ab981c27f03e29cc1e3d6d64d5f94198ea513ae5b52f3fae9d4f2e0afa33'
+digest = 'sha256:121ae5aa4673b3ee355d9440040131dbafdbc0b3fdb0f808465f1f6604f44142'
 
 [[item]]
 kind = 'local-include'
