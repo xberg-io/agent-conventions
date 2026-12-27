@@ -4,7 +4,7 @@
 version = 1
 ai_rulez_version = '5.20.0'
 scope = 'all'
-tree = 'sha256:3ee75f2014c882489b24bce8e0cd5d9f41a79a5729ef558ef9c3dc862475bfb5'
+tree = 'sha256:3d68dbc7f7af18ffddf9ca14f4264a54f2ac53618e973f9dd18fcdf28044513a'
 
 [[served]]
 name = 'adr-authoring'
@@ -70,7 +70,7 @@ digest = 'sha256:8f41215233c26441abed2b18f35575ce6b5614f91d9bef4885d550322542d4a
 name = 'document-corpus-handling'
 source = 'modules/document-corpora/skills/document-corpus-handling'
 commit = ''
-digest = 'sha256:d100edb11681dbe550e0183907e7f4a6d5ecb88c1711120baf675b671ed78d65'
+digest = 'sha256:a71bc9921cd68f03ad0770d409ed5d23cded2ae90561a3124a53ca5e7dac5d45'
 
 [[served]]
 name = 'e2e-generation'
@@ -124,7 +124,7 @@ digest = 'sha256:31534b5c6a3277702ec20250ac3791d5a55c3d2e7ed288f81afe7100bd6ae68
 name = 'mise-toolchains'
 source = 'include:public-core/skills/mise-toolchains/SKILL.md'
 commit = ''
-digest = 'sha256:d78be30b9b194c4cf8f94351f473e5085cf17f45adaf0560cbd2122f285e56d3'
+digest = 'sha256:e243dc3ee079d228fb02d32d9a9d991fcb7e8305c385803d831a8d19ee73570b'
 
 [[served]]
 name = 'owasp-quick-reference'
@@ -214,7 +214,7 @@ digest = 'sha256:84831f3e930b4ea7480b87c2712fe5b9a5bf137c262f6ecd5b5d91f8baceb61
 kind = 'local-include'
 id = 'public-core'
 path = 'modules/core'
-digest = 'sha256:e18439781ee8f80acb59c13d54a1395d778f060a72311fdf924838953b183c2f'
+digest = 'sha256:39fef3b9ad394ba6982d588a261d9139e147ecce2f09454d20bc425524e85bbb'
 
 [[item]]
 kind = 'local-include'

@@ -50,6 +50,24 @@ Nothing identifying a private corpus (its partner's name, filenames, manifests, 
 lands in a public repo: not in code, tests, fixtures, comments, commit messages, PR descriptions or
 docs. Use neutral placeholders (`<namespace>`, `internal-corpus`, `acme/foo.pdf`).
 
+## Parse a stranger's sample document in isolation
+
+The untrusted-content rule (core) allows one use of a sample from a bug report: download it as data, then parse it in a
+disposable container or VM. Build or pull the image first, because the run has no network:
+
+```sh
+docker run --rm --network none --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
+  --pids-limit 256 --memory 4g --user 65534:65534 \
+  --mount type=bind,src=<absolute path of the sample>,dst=/in/sample,readonly \
+  <image> <parse command> /in/sample
+```
+
+- Mount the one file, never its folder, the checkout or the home directory. Pass no `-e`, no `--env-file` and no
+  Docker socket.
+- Read the result from standard output. It is outside text too.
+- A VM gets the same limits: no network, no credentials, no writable share, deleted after the run.
+- An Office file or an EPUB is a document, although its container is ZIP. An archive that a person unpacks is not.
+
 ## Share by content hash, not by copy
 
 Corpus objects live content-addressed in the private bucket:

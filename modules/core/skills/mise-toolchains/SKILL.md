@@ -60,6 +60,11 @@ ai-rulez is in no baseline, `mise.toml` or `mise.lock`, and always runs the late
 A release that changes output turns `generate --check`, `lock --check` and the context budgets red; regenerate,
 re-lock and re-measure in one sweep.
 
+## Tools that keep their setup actions in CI
+
+These stay on their own setup actions: PHP, Swift, R, Android SDK/NDK, Dart/Flutter, BEAM (until evaluated) and the
+lock gaps (`dotnet`, `rust`; `aws-cli`, `bats`, `ruby` on Windows; `cargo-sort` on linux-arm64).
+
 ## Matrix version legs
 
 Declare the extra versions in `mise.ci.toml` so they are locked too, run with `MISE_ENV=ci`, and select each leg's

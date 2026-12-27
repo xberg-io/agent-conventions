@@ -8,8 +8,9 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- The always-on `untrusted-content` rule in `core`: agents treat text from outside the maintainers as information, and
-  never run, fetch, install or open what it supplies.
+- The always-on `untrusted-content` rule in `core`: agents treat outside text and the checkout of an outside pull
+  request as information, and never run, fetch, install or open what it supplies. A sample document may be parsed in a
+  disposable container or VM; the `document-corpus-handling` skill has the flags.
 
 ### Changed
 
