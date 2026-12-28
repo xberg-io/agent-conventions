@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-28
+
 ### Added
 
 - The always-on `untrusted-content` rule in `core`: agents treat outside text and the checkout of an outside pull
