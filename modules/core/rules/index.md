@@ -12,3 +12,4 @@
 - [Skill Discovery](skill-discovery.md)
 - [Test Alongside Code](test-alongside-code.md)
 - [Toolchain Management](toolchain-management.md)
+- [Untrusted Content](untrusted-content.md)

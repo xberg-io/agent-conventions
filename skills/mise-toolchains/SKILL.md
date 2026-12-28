@@ -1,7 +1,7 @@
 ---
 name: mise-toolchains
 description: "mise procedures: locked install, adding a tool, moving to a new baseline, matrix version legs, lock and rate-limit failures. Use when installing or changing a tool version."
-# Content-Hash: blake3:26afee84a0dd8947688b33c672b96efa1502c2bc177f36c0fcb248b1b58b63b9
+# Content-Hash: blake3:7cfaf6a392b1746e895d64f4fc7170d76f9559b2ad3af8e38fedb540b9448e84
 ---
 
 # Mise toolchains
@@ -54,6 +54,11 @@ ai-rulez is in no baseline, `mise.toml` or `mise.lock`, and always runs the late
 
 A release that changes output turns `generate --check`, `lock --check` and the context budgets red; regenerate,
 re-lock and re-measure in one sweep.
+
+## Tools that keep their setup actions in CI
+
+These stay on their own setup actions: PHP, Swift, R, Android SDK/NDK, Dart/Flutter, BEAM (until evaluated) and the
+lock gaps (`dotnet`, `rust`; `aws-cli`, `bats`, `ruby` on Windows; `cargo-sort` on linux-arm64).
 
 ## Matrix version legs
 
