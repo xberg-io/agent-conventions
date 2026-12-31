@@ -160,7 +160,7 @@ def provenance(stock_only: bool) -> dict:
         poly = shutil.which("poly")
         assert poly and shutil.which("git"), "committed Poly and Git must be available"
         version = subprocess.check_output([poly, "--version"], text=True).strip()
-        assert version.split()[:2] == ["poly", tools["github:Goldziher/poly"]], version
+        assert version.split()[:2] == ["poly", tools["github:polylint/polylint"]], version
         result.update(poly=poly, poly_version=version, poly_sha256=hashlib.sha256(Path(poly).read_bytes()).hexdigest())
     return result
 

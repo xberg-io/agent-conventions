@@ -52,7 +52,9 @@ class ShippingProducerTest(unittest.TestCase):
         self.assertEqual(job["runs-on"], "${{ matrix.os }}")
         installs = [step for step in job["steps"] if step.get("uses") == "xberg-io/actions/setup-mise@v1"]
         self.assertEqual(len(installs), 1)
-        self.assertEqual(installs[0]["with"]["install-args"].split(), ["python", "uv", "node", "github:Goldziher/poly"])
+        self.assertEqual(
+            installs[0]["with"]["install-args"].split(), ["python", "uv", "node", "github:polylint/polylint"]
+        )
         self.assertEqual([step["run"] for step in job["steps"] if "run" in step], ["mise run context:hooks"])
         triggers = workflow.get("on", workflow.get(True))
         for event in ("push", "pull_request"):

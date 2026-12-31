@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: xberg-io/actions/setup-mise@v1
         with:
-          install-args: python github:Goldziher/poly
+          install-args: python github:polylint/polylint
       - name: Compare direct and Poly transports
         shell: pwsh
         run: >-

@@ -374,7 +374,7 @@ class RealPolyProviderTest(unittest.TestCase):
         steps = config["jobs"]["context-harness"]["steps"]
         setup = [step for step in steps if step.get("uses") == "xberg-io/actions/setup-mise@v1"]
         self.assertEqual(len(setup), 1)
-        self.assertIn("github:Goldziher/poly", shlex.split(setup[0]["with"]["install-args"]))
+        self.assertIn("github:polylint/polylint", shlex.split(setup[0]["with"]["install-args"]))
 
     def compare(
         self, channels: list[str], versions: dict[str, str], channel: str, version: str, *, commit: bool = False
@@ -387,7 +387,7 @@ class RealPolyProviderTest(unittest.TestCase):
             root = Path(directory)
             environment = sandbox(root, channels, versions)
             expected = tomllib.loads((Path(__file__).resolve().parents[2] / "mise.toml").read_text())["tools"][
-                "github:Goldziher/poly"
+                "github:polylint/polylint"
             ]
             identity = run([poly, "--version"], root, environment)
             self.assertEqual(identity.returncode, 0, identity.stderr)

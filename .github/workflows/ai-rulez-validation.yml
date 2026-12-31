@@ -87,7 +87,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: xberg-io/actions/setup-mise@v1
         with:
-          install-args: python uv github:Goldziher/poly
+          install-args: python uv github:polylint/polylint
       # The context-exposure gate tests run the real ai-rulez when it is on PATH. ~keep
       - uses: xberg-io/actions/setup-ai-rulez@v1
       - name: Resolve the mise Python version
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: xberg-io/actions/setup-mise@v1
         with:
-          install-args: python uv node github:Goldziher/poly
+          install-args: python uv node github:polylint/polylint
       - name: Qualify the optional hook producer
         env:
           UV_CACHE_DIR: ${{ runner.temp }}/uv-hook-tests
